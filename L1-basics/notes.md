@@ -5,7 +5,7 @@
 - **Default to `const`**: locks the variable binding (reassignment throws `TypeError`). Objects/arrays declared with `const` can still have their contents mutated (`user.name = "j"`, `cart.push("node")`).
 - **Use `let` when reassigning**: block-scoped (`{}`), cannot be redeclared in the same scope, and lives in the **Temporal Dead Zone (TDZ)** before its declaration line (reading it early throws `ReferenceError`).
 - **Avoid `var`**: function-scoped (ignores `if` and `for` blocks), allows redeclaration, and hoists initialized as `undefined`.
-- **Always declare variables**: assigning `status = "added"` without `let` creates an implicit global in sloppy mode and throws `ReferenceError` in strict mode / ES modules (React & modern Node).
+- **Always declare variables**: omitting `let`/`const` (e.g., `status = "added"` inside `if`, `for`, or a function) creates an **implicit global variable** in sloppy mode (causing silent bugs across a large codebase) and throws `ReferenceError` in strict mode / ES modules (React & modern Node).
 
 ### My Mistakes to Watch
 1. `var` inside `if` or `for` overwrites outer `var` and shares one `i` across all loop callbacks (`let i` fixes it).
