@@ -4,3 +4,4 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | L1 | 01-variables | Passed | 90% (retry; 60% first try) | Watch out for undeclared variables (`let status;`) | 2026-12-27 |
 | L1 | 02-data-types | Passed | 80% | Keep `typeof val === "object"` in `isRealObject`; `Number.isNaN` returns boolean | 2026-12-27 |
+| L1 | 03-type-conversion | Passed | 85% | Avoid `==` in validation; check `Number.isInteger` + `> 0` | 2026-12-28 |

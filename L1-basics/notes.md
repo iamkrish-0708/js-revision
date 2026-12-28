@@ -46,3 +46,24 @@ function isRealObject(val) {
   return typeof val === "object" && val !== null && !Array.isArray(val);
 }
 ```
+
+## 03 — Type Conversion & Coercion
+
+- **Explicit conversion**: `Number("42px")` -> `NaN` (strict), `Number("")` -> `0`, `parseInt("42px", 10)` -> `42`, `String(x)`, `Boolean(x)`.
+- **Implicit coercion**: `+` with a string concatenates (`"5" + 2 === "52"`); `-`, `*`, `/` coerce to numbers (`"5" - 2 === 3`).
+- **Falsy values** (only 8): `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`. Everything else (`"0"`, `[]`, `{}`) is truthy.
+- **`==` vs `===`**: avoid `==` (except `x == null` if intentional); `null == false` is `false`, and `" " == 0` is `true`.
+
+### My Mistakes to Watch
+1. Never use `input == false` to validate numbers — `null`, `"abc"`, and `true` all bypass it. Validate type (`number` or non-empty `string`) + `Number.isFinite(n) && n > 0`.
+2. For integer checks like ports, use `Number.isInteger(n) && n > 0` so `"3.5"` and negatives are rejected.
+
+### Example
+```js
+function parsePort(rawPort, fallback) {
+  if (typeof rawPort !== "string" && typeof rawPort !== "number") return fallback;
+  if (typeof rawPort === "string" && rawPort.trim() === "") return fallback;
+  const port = Number(rawPort);
+  return Number.isInteger(port) && port > 0 ? port : fallback;
+}
+```
