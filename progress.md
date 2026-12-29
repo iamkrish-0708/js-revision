@@ -6,3 +6,4 @@
 | L1 | 02-data-types | Passed | 80% | Keep `typeof val === "object"` in `isRealObject`; `Number.isNaN` returns boolean | 2026-12-27 |
 | L1 | 03-type-conversion | Passed | 85% | Avoid `==` in validation; check `Number.isInteger` + `> 0` | 2026-12-28 |
 | L1 | level-test | Passed | 100% | None — L1 complete! | 2026-12-28 |
+| L2 | 01-operators | Passed | 90% | None (keep questions pure JS) | 2026-12-29 |
