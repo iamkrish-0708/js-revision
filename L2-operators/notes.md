@@ -79,3 +79,38 @@ function hasSameIds(a, b) {
   return true;
 }
 ```
+
+---
+
+## 03 — Conditionals
+
+### `if / else if / else` Ordering
+- Conditions are checked **top-to-bottom** and stop at the **first** truthy branch.
+- Put **more specific / stricter** checks first (`score >= 90` before `score >= 50`), otherwise the broader check swallows them.
+
+### Guard Clauses (Early Returns)
+- Handle invalid or edge cases at the top of a function and `return` immediately.
+- Keeps the main ("happy path") code flat instead of deeply nested inside `if { if { if { ... } } }`.
+
+### Ternary Operator (`condition ? whenTrue : whenFalse`)
+- It is an **expression** (evaluates to a value), great for concise assignments/returns.
+- Avoid chaining multiple ternaries if it hurts readability — use `if / else` or guard clauses instead.
+
+### `switch` Statement
+- Uses **strict `===`** comparison (`"200"` does NOT match `case 200:`).
+- **Fall-through**: without `break` (or `return`), execution continues into the next `case` regardless of whether its label matches.
+  - Omit `break` intentionally when grouping cases (`case 200: case 201:`).
+  - Always include `break` (or `return`) at the end of a case body.
+- **Block scope inside `case`**: if you declare `let`/`const` inside a `case`, wrap the case body in `{ ... }` so it doesn't clash with other cases in the same `switch`.
+
+### Example (Guard Clauses)
+```js
+function canPublishPost(user, post) {
+  if (!user || !user.isLoggedIn) return "login_required";
+  if (user.isBanned) return "banned";
+  if (!post || typeof post.title !== "string" || post.title.trim() === "") {
+    return "invalid_title";
+  }
+  return "published";
+}
+```
