@@ -44,3 +44,38 @@ function resolveTimeout(userConfig) {
   return typeof ms === "number" && Number.isFinite(ms) && ms >= 0 ? ms : 3000;
 }
 ```
+
+---
+
+## 02 — Comparisons
+
+### Strict (`===`) vs Loose (`==`) & `Object.is`
+- Always prefer `===` and `!==` (checks type AND value, no implicit coercion).
+- **Object/Array comparison**: `{ a: 1 } === { a: 1 }` and `[] === []` are `false` because JS compares **memory references**, not contents. To compare contents, compare lengths + elements (arrays) or properties (objects).
+- **`Object.is(a, b)`**: like `===`, except `Object.is(NaN, NaN)` is `true` and `Object.is(+0, -0)` is `false`.
+
+### Relational Comparisons (`<`, `>`, `<=`, `>=`)
+- **String vs String**: compares **character-by-character using Unicode code points** (dictionary order):
+  - `"10" > "2"` -> `false` (`"1"` < `"2"`)
+  - `"Z" < "a"` -> `true` (uppercase ASCII `65–90` comes before lowercase `97–122`)
+- **String vs Number**: coerces the string to a number: `"10" > 2` -> `true`.
+- **`null` & `undefined` quirks**:
+  - `null == 0` -> `false` (`null` only `==` `undefined`)
+  - `null >= 0` -> `true` (`>=` converts `null` to `0`)
+  - `undefined >= 0` -> `false` (`undefined` converts to `NaN`)
+
+### Chained Comparison Trap
+- `18 <= age <= 65` does **NOT** check a range! It evaluates left-to-right:
+  - For `age = 5`: `(18 <= 5) <= 65` -> `false <= 65` -> `0 <= 65` -> **`true`**!
+- Always write: `age >= 18 && age <= 65`.
+
+### Example
+```js
+function hasSameIds(a, b) {
+  if (a.length !== b.length) return false;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return false;
+  }
+  return true;
+}
+```

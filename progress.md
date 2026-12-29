@@ -7,3 +7,4 @@
 | L1 | 03-type-conversion | Passed | 85% | Avoid `==` in validation; check `Number.isInteger` + `> 0` | 2026-12-28 |
 | L1 | level-test | Passed | 100% | None — L1 complete! | 2026-12-28 |
 | L2 | 01-operators | Passed | 90% | None (keep questions pure JS) | 2026-12-29 |
+| L2 | 02-comparisons | Passed | 95% | Watch `"10" > "2"` (`false`) | 2026-12-29 |
