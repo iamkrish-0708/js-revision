@@ -27,3 +27,22 @@ function findFirstNegative(nums) {
   return null;
 }
 ```
+
+---
+
+## 02 — Functions
+
+### Ways to Define Functions
+- **Function Declaration**: `function add(a, b) { return a + b; }` (hoisted — can be called before its definition).
+- **Function Expression**: `const add = function (a, b) { return a + b; };` (not hoisted as callable; follows `const`/`let` TDZ).
+- **Arrow Function**: `const add = (a, b) => a + b;`
+  - Single-expression body has an **implicit return** (no `{}` needed).
+  - **Object-return trap**: `() => { a: 1 }` is parsed as a **block** with a label, returning `undefined`. Wrap in parentheses: `() => ({ a: 1 })`.
+
+### Default & Rest Parameters
+- **Default parameters**: `function greet(name = "Guest")` triggers **ONLY when `name === undefined`** (not for `null`, `0`, or `""`).
+- **Rest parameters**: `function sum(first, ...rest)` collects all remaining arguments into a real **array** `rest` (must be the last parameter).
+
+### Callbacks (First-Class Functions)
+- Functions are values — they can be stored in variables/arrays and passed as arguments.
+- A **callback** is a function passed as an argument to another function so it can be called inside it (e.g., `countMatching(items, (n) => n % 2 === 0)`). *(Not to be confused with **recursion**, which is a function calling itself.)*

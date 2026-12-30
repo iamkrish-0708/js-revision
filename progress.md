@@ -11,3 +11,4 @@
 | L2 | 03-conditionals | Passed | 100% | None | 2026-12-29 |
 | L2 | level-test | Passed | 95% | None — L2 complete! | 2026-12-30 |
 | L3 | 01-loops | Passed | 95% | Return `null` (not `NaN`) for not-found | 2026-12-30 |
+| L3 | 02-functions | Passed | 95% | Callback (passed as arg) vs recursion (calls itself) | 2026-12-30 |
